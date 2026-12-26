@@ -4,6 +4,7 @@ export const instant = false;
 import { usePlanContext } from "@/context/PlanContext";
 import { IWorkout } from "@/types/workouts";
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { toast } from "react-hot-toast";
 
@@ -74,7 +75,13 @@ const MyPlanFunc = ({
     if (sortedList.length === 0) {
       return (
         <>
-          <h2>Nothing here</h2>
+         <div className="my-40 text-center">
+           <h2 className="text-3xl mb-3" >Nothing here yet</h2>
+           <p className=" text-gray-400">Browse the library and add a lift to get today moving</p>
+           
+        <Link href="/" ><button className="btn text-black font-semibold bg-lime-400 mt-6 rounded-2xl">Go to worksout</button></Link>
+       
+         </div>
         </>
       );
     }
