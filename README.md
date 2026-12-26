@@ -12,19 +12,19 @@ FitLog is a modern workout management application built with Next.js and TypeScr
 
 ## ✨ Key Features
 
-1. **Explore Workouts** – Browse a collection of workouts with essential information, including categories, difficulty levels, and duration.
+1. **Explore Workouts** – filtering data with categories, difficulty levels, and duration.
 
-2. **Workout Details** – View detailed workout information, including descriptions, required equipment, target muscles, and step-by-step instructions.
+2. **Workout Details** – View detailed workout information with a table and have save for later button
 
 3. **Personalized Workout Plan** – Add your favorite exercises to your personal workout plan and manage your selected workouts.
 
-4. **Save for Later** – Save interesting workouts to your wishlist and easily access them whenever you want.
+4. **Save for Later** – Save interesting workuts to your wishlist and easily access them when you need
 
-5. **Dynamic State Management** – Manage workout plans and saved workouts efficiently using React Context API, with interactive toast notifications for user actions.
+5. **Dynamic State Management** – Manage workout plans and saved workouts efficintly, with interactive toast notifications for a user actions .
 
 ## 🌐 Live Demo
 
 **Live Link:** https://fit-log-drab-nine.vercel.app/
 
----
-### 💪 Stay Active. Stay Consistent. Stay Fit with FitLog!
+
+
