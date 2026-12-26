@@ -60,71 +60,46 @@ const ExerciseDetailsPage = async ({
             ))}
           </div>
 
-          {/* Workout Information */}
-          <div className="flex flex-wrap gap-6 mb-6 text-gray-300">
-            <div className="flex items-center gap-2">
-              <IoTimeOutline className="text-lime-400 text-xl" />
-              {workout.duration} min
-            </div>
+          
+          
+            {/* data table */}
+          <div className="rounded-xl border mb-6 border-gray-800 overflow-hidden">
+            {[
+              { label: "EQUIPMENT", value: workout.equipment },
+              { label: "DIFFICULTY", value: workout.difficulty },
+              { label: "SETS", value: workout.sets },
+              { label: "REPS", value: workout.reps },
+              { label: "DURATION", value: `${workout.duration} min` },
+              { label: "CALORIES", value: `${workout.caloriesBurned} kcal` },
+              { label: "RATING", value: workout.rating },
+            ].map((item) => (
+              <div
+                key={item.label}
+                className="flex items-center justify-between border-b border-gray-800 px-4 py-3 last:border-b-0"
+              >
+                <span className="text-xs font-semibold text-gray-400">
+                  {item.label}
+                </span>
 
-            <div className="flex items-center gap-2">
-              <PiFireSimpleLight className="text-lime-400 text-xl" />
-              {workout.caloriesBurned} Kcal
-            </div>
-
-            <div className="flex items-center gap-2">
-              <MdOutlineStarBorder className="text-lime-400 text-xl" />
-              {workout.rating}
-            </div>
-          </div>
-
-          {/* Equipment, Difficulty, Sets */}
-          <div className="grid grid-cols-3 gap-3 mb-8">
-            <div className="bg-[#202020] p-4 rounded-xl">
-              <h3 className="text-xs text-gray-500 font-bold mb-2">
-                EQUIPMENT
-              </h3>
-              <p className="text-white text-sm font-semibold">
-                {workout.equipment}
-              </p>
-            </div>
-
-            <div className="bg-[#202020] p-4 rounded-xl">
-              <h3 className="text-xs text-gray-500 font-bold mb-2">
-                DIFFICULTY
-              </h3>
-              <p className="text-lime-400 text-sm font-semibold">
-                {workout.difficulty}
-              </p>
-            </div>
-
-            <div className="bg-[#202020] p-4 rounded-xl">
-              <h3 className="text-xs text-gray-500 font-bold mb-2">SETS</h3>
-              <p className="text-white text-sm font-semibold">
-                {workout.sets} Sets
-              </p>
-            </div>
+                <span className="text-sm text-gray-200">{item.value}</span>
+              </div>
+            ))}
           </div>
 
           {/* Instructions */}
           <div>
             <div className="flex items-center gap-3 mb-5">
-              <FaDumbbell className="text-lime-400 text-xl" />
-              <h2 className="text-2xl font-bold text-white">How to Perform</h2>
+              <h2 className="text-2xl font-bold text-white">Instructions </h2>
             </div>
 
             <div className="space-y-4">
               {workout.instructions.map((instruction: [], index: number) => (
-                <div
-                  key={index}
-                  className="flex items-start gap-4 bg-[#202020] p-4 rounded-xl"
-                >
-                  <span className="w-8 h-8 shrink-0 flex items-center justify-center rounded-full bg-lime-300 text-black font-bold">
-                    {index + 1}
-                  </span>
-
-                  <p className="text-gray-300 leading-relaxed">{instruction}</p>
-                </div>
+                <p key={index}>
+                  <p className="text-gray-300 leading-relaxed">
+                    {" "}
+                    {index + 1}. {instruction}
+                  </p>
+                </p>
               ))}
             </div>
           </div>
