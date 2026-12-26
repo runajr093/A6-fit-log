@@ -24,7 +24,7 @@ const TheLibrarySection = ({ workoutsData }: { workoutsData: IWorkout[] }) => {
             <div className="card bg-base-100 shadow-sm pt-2  border-amber-500 cursor-pointer hover:shadow-lg transition-all">
               <figure>
                 <Image className="rounded-md aspect-3/2"
-                  width={480}
+                  width={500}
                   height={300}
                   src={data.image}
                   alt={data.name}

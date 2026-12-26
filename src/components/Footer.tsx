@@ -4,7 +4,7 @@ import logo from "@/assets/logo.png";
 
 const Footer = () => {
   return (
-    <footer className="bg-black border-t border-gray-800 py-6">
+    <footer className="bg-black mx-auto container border-t border-gray-800 py-6">
       <div className="container mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
         {/* Logo */}
         <div className="flex items-center gap-2">
