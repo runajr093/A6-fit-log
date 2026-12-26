@@ -21,7 +21,7 @@ const Banner = () => {
           </h1>
           <p className="py-6">
             FitLog is a dark, no-nonsense gym companion: pick a lift, lock it
-            into today's plan, and watch the week's work add up.
+            into today&apos;s plan, and watch the week&apos;s work add up.
           </p>
           <button className="btn btn-primary">BROWSE WORKOUTS</button>
         </div>

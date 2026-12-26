@@ -54,7 +54,7 @@ console.log("Type:", typeof workout);
         className="flex items-center justify-center gap-2 bg-lime-300 hover:bg-lime-400 text-black font-bold px-6 py-4 rounded-xl transition-all"
       >
         <FiPlus className="text-xl" />
-        Add to Today's Plan
+        Add to Today&apos;s Plan
       </button>
 
       <button
