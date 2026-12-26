@@ -1,26 +1,30 @@
-export const  instant=false
-import { DetialsPageButton} from '@/lib/button/DetailsPageButton';
-import Image from 'next/image';
-import React from 'react';
+export const instant = false;
+import { DetialsPageButton } from "@/lib/button/DetailsPageButton";
+import Image from "next/image";
+import React from "react";
 
-import { FaDumbbell } from 'react-icons/fa';
+import { FaDumbbell } from "react-icons/fa";
 
-import { IoTimeOutline } from 'react-icons/io5';
-import { MdOutlineStarBorder } from 'react-icons/md';
-import { PiFireSimpleLight } from 'react-icons/pi';
+import { IoTimeOutline } from "react-icons/io5";
+import { MdOutlineStarBorder } from "react-icons/md";
+import { PiFireSimpleLight } from "react-icons/pi";
 
-const ExerciseDetailsPage = async ({params}:{params:Promise<{exerciseId:number}>}) => {
-const {exerciseId} = await params;
-const res = await fetch(`https://api.abcz.workers.dev/api/fitlog/${exerciseId}`,{cache: "force-cache"})
-const workout = await res.json();
-  
+const ExerciseDetailsPage = async ({
+  params,
+}: {
+  params: Promise<{ exerciseId: number }>;
+}) => {
+  const { exerciseId } = await params;
+  const res = await fetch(
+    `https://api.abcz.workers.dev/api/fitlog/${exerciseId}`,
+    { cache: "force-cache" },
+  );
+  const workout = await res.json();
 
-    return (
-       <div className="container mx-auto px-4 py-12">
-
+  return (
+    <div className="container mx-auto px-4 py-12">
       {/* Image + Workout Details */}
       <div className="grid grid-cols-1 md:grid-cols-2 items-stretch bg-[#151515] border border-gray-800 rounded-3xl overflow-hidden shadow-xl">
-
         {/* Left Side - Image */}
         <div className="relative min-h-[400px] md:min-h-full">
           <Image
@@ -34,7 +38,6 @@ const workout = await res.json();
 
         {/* Right Side - Details */}
         <div className="p-6 md:p-10">
-
           {/* Workout Name */}
           <h1 className="text-3xl md:text-4xl font-bold text-white mb-4">
             {workout.name}
@@ -47,7 +50,7 @@ const workout = await res.json();
 
           {/* Muscle Groups */}
           <div className="flex flex-wrap gap-2 mb-6">
-            {workout.muscleGroups.map((muscle:[], index:number) => (
+            {workout.muscleGroups.map((muscle: [], index: number) => (
               <span
                 key={index}
                 className="px-4 py-2 rounded-full bg-lime-300 text-black text-sm font-semibold"
@@ -59,7 +62,6 @@ const workout = await res.json();
 
           {/* Workout Information */}
           <div className="flex flex-wrap gap-6 mb-6 text-gray-300">
-
             <div className="flex items-center gap-2">
               <IoTimeOutline className="text-lime-400 text-xl" />
               {workout.duration} min
@@ -74,12 +76,10 @@ const workout = await res.json();
               <MdOutlineStarBorder className="text-lime-400 text-xl" />
               {workout.rating}
             </div>
-
           </div>
 
           {/* Equipment, Difficulty, Sets */}
           <div className="grid grid-cols-3 gap-3 mb-8">
-
             <div className="bg-[#202020] p-4 rounded-xl">
               <h3 className="text-xs text-gray-500 font-bold mb-2">
                 EQUIPMENT
@@ -99,27 +99,22 @@ const workout = await res.json();
             </div>
 
             <div className="bg-[#202020] p-4 rounded-xl">
-              <h3 className="text-xs text-gray-500 font-bold mb-2">
-                SETS
-              </h3>
+              <h3 className="text-xs text-gray-500 font-bold mb-2">SETS</h3>
               <p className="text-white text-sm font-semibold">
                 {workout.sets} Sets
               </p>
             </div>
-
           </div>
 
           {/* Instructions */}
           <div>
             <div className="flex items-center gap-3 mb-5">
               <FaDumbbell className="text-lime-400 text-xl" />
-              <h2 className="text-2xl font-bold text-white">
-                How to Perform
-              </h2>
+              <h2 className="text-2xl font-bold text-white">How to Perform</h2>
             </div>
 
             <div className="space-y-4">
-              {workout.instructions.map((instruction:[], index:number) => (
+              {workout.instructions.map((instruction: [], index: number) => (
                 <div
                   key={index}
                   className="flex items-start gap-4 bg-[#202020] p-4 rounded-xl"
@@ -128,26 +123,20 @@ const workout = await res.json();
                     {index + 1}
                   </span>
 
-                  <p className="text-gray-300 leading-relaxed">
-                    {instruction}
-                  </p>
+                  <p className="text-gray-300 leading-relaxed">{instruction}</p>
                 </div>
               ))}
             </div>
           </div>
-
         </div>
       </div>
 
       {/* Buttons - Outside Main Card */}
       <div className="flex flex-col sm:flex-row justify-end gap-4 mt-6">
-
         <DetialsPageButton workout={workout}></DetialsPageButton>
-    
-
       </div>
-
-    </div>);
+    </div>
+  );
 };
 
 export default ExerciseDetailsPage;

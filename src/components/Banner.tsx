@@ -14,7 +14,7 @@ const Banner = () => {
           className="max-w-sm rounded-lg shadow-2xl"
         />
         <div>
-          <h4>WORKOUT LIBRARY</h4>
+          <h4 className="text-lime-400 mb-6">WORKOUT LIBRARY</h4>
           <h1 className="text-5xl font-bold">
             TRAIN WITH INTENT. LOG <br></br>
             EVERY SET.
@@ -23,7 +23,7 @@ const Banner = () => {
             FitLog is a dark, no-nonsense gym companion: pick a lift, lock it
             into today&apos;s plan, and watch the week&apos;s work add up.
           </p>
-          <button className="btn btn-primary">BROWSE WORKOUTS</button>
+          <button className="btn text-black font-semibold bg-lime-400">BROWSE WORKOUTS</button>
         </div>
       </div>
     </div>

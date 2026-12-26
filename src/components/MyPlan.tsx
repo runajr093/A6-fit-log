@@ -15,18 +15,18 @@ const MyPlanFunc = ({
   const { plan, saved, setPlan, setSaved } = usePlanContext();
 
   const planData = getAllWorkoutData.filter((data) =>
-    plan.some((item) => String(item.id) === String(data.id))
+    plan.some((item) => String(item.id) === String(data.id)),
   );
 
   const savedData = getAllWorkoutData.filter((data) =>
-    saved.some((item) => String(item.id) === String(data.id))
+    saved.some((item) => String(item.id) === String(data.id)),
   );
 
   const [activeTab, setActiveTab] = useState<"plan" | "saved">("plan");
 
-  const [sortBy, setSortBy] = useState<
-    "duration" | "calories" | "rating"
-  >("duration");
+  const [sortBy, setSortBy] = useState<"duration" | "calories" | "rating">(
+    "duration",
+  );
 
   const [orderedID, setOrderedId] = useState<number[]>([]);
 
@@ -34,8 +34,7 @@ const MyPlanFunc = ({
 
   const sortedList = [...currentList].sort((a, b) => {
     if (sortBy === "duration") return a.duration - b.duration;
-    if (sortBy === "calories")
-      return a.caloriesBurned - b.caloriesBurned;
+    if (sortBy === "calories") return a.caloriesBurned - b.caloriesBurned;
     if (sortBy === "rating") return a.rating - b.rating;
 
     return 0;
@@ -45,12 +44,12 @@ const MyPlanFunc = ({
 
   const totalCalories = currentList.reduce(
     (sum, item) => sum + item.caloriesBurned,
-    0
+    0,
   );
 
   const totalDuration = currentList.reduce(
     (sum, item) => sum + item.duration,
-    0
+    0,
   );
 
   const handleRemove = (id: number) => {
@@ -95,7 +94,6 @@ const MyPlanFunc = ({
             >
               {/* Left Side */}
               <div className="flex items-center gap-4 min-w-0">
-
                 {/* Image */}
                 <div className="relative w-24 h-24 shrink-0 rounded-lg overflow-hidden bg-slate-100">
                   <Image
@@ -175,7 +173,6 @@ const MyPlanFunc = ({
 
       {/* Tabs */}
       <div className="tabs tabs-lift">
-
         <input
           type="radio"
           name="my_tabs_3"
@@ -205,9 +202,7 @@ const MyPlanFunc = ({
         <select
           value={sortBy}
           onChange={(e) =>
-            setSortBy(
-              e.target.value as "duration" | "calories" | "rating"
-            )
+            setSortBy(e.target.value as "duration" | "calories" | "rating")
           }
           className="select ms-auto"
         >
