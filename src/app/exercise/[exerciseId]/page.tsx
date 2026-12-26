@@ -9,7 +9,7 @@ import { IoTimeOutline } from 'react-icons/io5';
 import { MdOutlineStarBorder } from 'react-icons/md';
 import { PiFireSimpleLight } from 'react-icons/pi';
 
-const ExerciseDetailsPage = async ({params}:{params:Promise<{exerciseId}>}) => {
+const ExerciseDetailsPage = async ({params}:{params:Promise<{exerciseId:number}>}) => {
 const {exerciseId} = await params;
 const res = await fetch(`https://api.abcz.workers.dev/api/fitlog/${exerciseId}`,{cache: "force-cache"})
 const workout = await res.json();
@@ -47,7 +47,7 @@ const workout = await res.json();
 
           {/* Muscle Groups */}
           <div className="flex flex-wrap gap-2 mb-6">
-            {workout.muscleGroups.map((muscle:[], index) => (
+            {workout.muscleGroups.map((muscle:[], index:number) => (
               <span
                 key={index}
                 className="px-4 py-2 rounded-full bg-lime-300 text-black text-sm font-semibold"
