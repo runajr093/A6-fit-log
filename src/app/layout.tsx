@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import { Toaster } from "react-hot-toast";
 import Footer from "@/components/Footer";
+import PlanProvider from "@/context/PlanContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,10 +29,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex bg-black flex-col">
+        <PlanProvider>
         <Navbar></Navbar>
         {children}
         <Footer></Footer>
-        <Toaster></Toaster>
+        <Toaster  position="top-right"></Toaster>
+        </PlanProvider>
         </body>
     </html>
   );

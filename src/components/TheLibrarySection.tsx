@@ -7,7 +7,7 @@ import { MdOutlineStarBorder } from "react-icons/md";
 import { PiFireSimpleLight } from "react-icons/pi";
 
 const TheLibrarySection = ({ workoutsData }: { workoutsData: IWorkout[] }) => {
-  console.log("workoutdat", workoutsData);
+  
 
   return (
     <div className="container mx-auto">

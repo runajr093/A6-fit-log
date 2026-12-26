@@ -1,3 +1,5 @@
+import React from "react";
+
 export interface IWorkout {
     id: number;
     name: string;
@@ -12,4 +14,11 @@ export interface IWorkout {
     rating: number;
     description: string;
     instructions: string[];
+}
+
+export interface IPlanContext {
+    plan : IWorkout[];
+    saved : IWorkout[];
+    setPlan : React.Dispatch<React.SetStateAction<IWorkout[]>>;
+    setSaved : React.Dispatch<React.SetStateAction<IWorkout[]>>
 }

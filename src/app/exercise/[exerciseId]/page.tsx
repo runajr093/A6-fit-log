@@ -1,16 +1,19 @@
+export const  instant=false
+import { DetialsPageButton} from '@/lib/button/DetailsPageButton';
 import Image from 'next/image';
 import React from 'react';
+
 import { FaDumbbell } from 'react-icons/fa';
-import { FiBookmark, FiPlus } from 'react-icons/fi';
+
 import { IoTimeOutline } from 'react-icons/io5';
 import { MdOutlineStarBorder } from 'react-icons/md';
 import { PiFireSimpleLight } from 'react-icons/pi';
 
 const ExerciseDetailsPage = async ({params}:{params:Promise<{exerciseId}>}) => {
 const {exerciseId} = await params;
-const res = await fetch(`https://api.abcz.workers.dev/api/fitlog/${exerciseId}`)
+const res = await fetch(`https://api.abcz.workers.dev/api/fitlog/${exerciseId}`,{cache: "force-cache"})
 const workout = await res.json();
-
+  
 
     return (
        <div className="container mx-auto px-4 py-12">
@@ -139,15 +142,8 @@ const workout = await res.json();
       {/* Buttons - Outside Main Card */}
       <div className="flex flex-col sm:flex-row justify-end gap-4 mt-6">
 
-        <button className="flex items-center justify-center gap-2 bg-lime-300 hover:bg-lime-400 text-black font-bold px-6 py-4 rounded-xl transition-all">
-          <FiPlus className="text-xl" />
-          Add to Today's Plan
-        </button>
-
-        <button className="flex items-center justify-center gap-2 border border-gray-600 hover:border-lime-400 hover:text-lime-400 text-white font-bold px-6 py-4 rounded-xl transition-all">
-          <FiBookmark className="text-xl" />
-          Save for Later
-        </button>
+        <DetialsPageButton workout={workout}></DetialsPageButton>
+    
 
       </div>
 
