@@ -47,7 +47,7 @@ const workout = await res.json();
 
           {/* Muscle Groups */}
           <div className="flex flex-wrap gap-2 mb-6">
-            {workout.muscleGroups.map((muscle, index) => (
+            {workout.muscleGroups.map((muscle:[], index) => (
               <span
                 key={index}
                 className="px-4 py-2 rounded-full bg-lime-300 text-black text-sm font-semibold"
@@ -119,7 +119,7 @@ const workout = await res.json();
             </div>
 
             <div className="space-y-4">
-              {workout.instructions.map((instruction, index) => (
+              {workout.instructions.map((instruction:[], index:number) => (
                 <div
                   key={index}
                   className="flex items-start gap-4 bg-[#202020] p-4 rounded-xl"
